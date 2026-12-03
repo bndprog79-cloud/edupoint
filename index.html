@@ -278,6 +278,28 @@ h2{color:var(--ink)}
 .ph-d button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:width .2s}
 .ph-d button[aria-current=true]::before{width:18px;border-radius:4px;background:#fff}
 .ph-s:focus-visible{outline:3px solid var(--o);outline-offset:-3px}
+/* «Орталық өмірі»: та же полоса фото, что в карточках, в отдельной карточке */
+.life{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;border-top:5px solid var(--o)}
+.life .ph{margin:0}
+/* «Ата-аналар пікірі» (фон A — зелёный, выбор Нуржана 03.12.2026): обособленная полоса на всю ширину (фон тянется за края .wrap без горизонтальной прокрутки) */
+#reviews{--rb:#08453E;--rh:#fff;--rs:#D6E9E2;--ra:#FFB37E;background:var(--rb);box-shadow:0 0 0 100vmax var(--rb);clip-path:inset(0 -100vmax);margin:36px 0 8px;padding:34px 0 30px;color:var(--rh)}
+#reviews h2{color:var(--rh);font-size:28px;line-height:1.1;margin-bottom:10px}
+#reviews h2 em{color:var(--ra)}
+.rv-sum{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;margin:0 0 18px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.rv-sum .st{color:#F17228;letter-spacing:1px}
+.rv-list{display:grid;gap:12px}
+@media(min-width:720px){.rv-list{grid-template-columns:1fr 1fr;align-items:start}}
+.rv{background:#fff;color:var(--ink);border-radius:var(--r);padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.12);margin:0}
+.rv-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rv-hd .st{color:#F17228;font-size:17px;letter-spacing:1px}
+.rv-hd time{color:var(--mut);font-size:13px;font-weight:700}
+.rv blockquote{margin:0;font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.rv.cut blockquote{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rv-more{margin-top:6px;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:800;color:#A9480F;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rv figcaption{margin-top:10px;font-size:13px;font-weight:800;color:var(--g)}
+.rv-src{margin:16px 0 0;font-size:13px;font-weight:700;color:var(--rs)}
+.rv-src a{color:var(--rh);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+.rv-chip{display:table;margin:-4px auto 12px;background:#FFF4E8;color:#A9480F;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;text-decoration:none}
 .prog li{background:#F4F4F4;color:var(--ink2)}
 .prog .price{color:var(--ink)}
 .prog .note{color:#A9480F}
@@ -337,6 +359,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
 <div class="hero"><div class="wrap">
   <div class="badge-logo"><div class="ring" role="img" aria-label="EduPoint"><svg class="i" aria-hidden="true"><use href="#ep-icon"/></svg><svg class="w" aria-hidden="true"><use href="#ep-word"/></svg></div></div>
   <span class="place">📍 <span data-t="place"></span></span>
+  <a class="rv-chip" href="#reviews" data-t="rvChip"></a>
   <h1 data-t="h1" data-html="1"></h1>
   <p class="lead-in" data-t="leadin"></p>
   <span class="free">🎁 <span data-t="free"></span></span>
@@ -386,6 +409,18 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
       <div class="win"><span>🥈</span><div><b data-t="w2"></b><small data-t="w2s"></small></div></div>
       <div class="win"><span>🥉</span><div><b data-t="w3"></b><small data-t="w3s"></small></div></div>
     </div>
+  </section>
+
+  <section id="life">
+    <h2 data-t="lifeH" data-html="1"></h2>
+    <div class="life" id="lifePh"></div>
+  </section>
+
+  <section id="reviews">
+    <h2 data-t="rvH" data-html="1"></h2>
+    <p class="rv-sum"><span class="st" aria-hidden="true">★</span><span>5,0 · <span data-t="rv2gis"></span></span></p>
+    <div class="rv-list" id="rvList"></div>
+    <p class="rv-src"><span data-t="rvSrc"></span> · <a href="https://2gis.kz/almaty/geo/70000001112596244" target="_blank" rel="noopener" data-t="rvAll"></a></p>
   </section>
 
   <section id="terms">
@@ -514,14 +549,14 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
     { id: 'ezd45', ph: ['ezd', 4, 2], ic: 'ezd', c: '#08453E', price: 35000, stages: ['s45'], goals: ['dev'],
       kk: ['Ерте жастан дамыту (ЕЖД)', '4–5 жас'], ru: ['Раннее развитие (ЕЖД)', '4–5 лет'],
       b: { kk: ['Сауат ашу', 'Математика', 'Ойлау мен есте сақтау', 'Қоршаған орта'], ru: ['Грамота', 'Математика', 'Мышление и память', 'Окружающий мир'] } },
-    { id: 'mad', ph: ['mad', 5], ic: 'mad', c: '#F17228', price: 45000, stages: ['s56'], goals: ['school', 'dev'],
+    { id: 'mad', ph: ['mad', 6], ic: 'mad', c: '#F17228', price: 45000, stages: ['s56'], goals: ['school', 'dev'],
       kk: ['Мектепалды даярлық', '5–6 жас · 9 айлық курс'], ru: ['Подготовка к школе', '5–6 лет · курс 9 месяцев'],
       b: { kk: ['Әліппе', 'Математика', 'Тіл дамыту', 'Логика', 'Қоршаған орта'], ru: ['Букварь', 'Математика', 'Развитие речи', 'Логика', 'Окружающий мир'] } },
-    { id: 'prod', ph: ['prod', 4], ic: 'prod', c: '#08453E', price: 40000, stages: ['g14'], goals: ['care', 'grades'],
+    { id: 'prod', ph: ['prod', 6], ic: 'prod', c: '#08453E', price: 40000, stages: ['g14'], goals: ['care', 'grades'],
       kk: ['Ұзартылған күн тобы', '1–4 сынып'], ru: ['Группа продлённого дня', '1–4 класс'],
       b: { kk: ['Үй тапсырмасына көмек', 'Танымдық даму', 'Қауіпсіз орта'], ru: ['Помощь с домашним заданием', 'Развитие', 'Безопасная среда'] },
       n: { kk: 'Орындар саны шектеулі', ru: 'Количество мест ограничено' } },
-    { id: 'eng', ic: 'eng', c: '#F17228', price: 25000, stages: ['s56', 'g14', 'g510', 'g11'], goals: ['eng'],
+    { id: 'eng', ph: ['eng', 9], ic: 'eng', c: '#F17228', price: 25000, stages: ['s56', 'g14', 'g510', 'g11'], goals: ['eng'],
       kk: ['Ағылшын тілі', '6–18 жас'], ru: ['Английский язык', '6–18 лет'],
       b: { kk: ['Сөйлеуге бағытталған', 'Грамматика', 'Сөздік қор'], ru: ['Упор на разговор', 'Грамматика', 'Словарный запас'] } },
     { id: 'math', ph: ['math', 2], ic: 'math', c: '#08453E', price: 25000, stages: ['g510'], goals: ['grades'],
@@ -538,8 +573,24 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
     ezd: { kk: 'ЕЖД сабағы', ru: 'Занятие ЕЖД (раннее развитие)' },
     mad: { kk: 'Мектепалды даярлық сабағы', ru: 'Занятие по подготовке к школе' },
     prod: { kk: 'Ұзартылған күн тобы', ru: 'Группа продлённого дня' },
+    eng: { kk: 'Ағылшын тілі сабағы', ru: 'Занятие по английскому' },
+    life: { kk: 'EduPoint орталығының өмірі', ru: 'Жизнь центра EduPoint' },
     math: { kk: 'Математика сабағы', ru: 'Занятие по математике' },
     dance: { kk: 'Би-гимнастика оқушылары', ru: 'Ученики танцев-гимнастики' }
+  };
+  // Отзывы родителей из 2ГИС (скриншоты центра 26.11.2026, сверено 03.12). Текст — дословно, на языке оригинала,
+  // без исправлений и перевода. Автора на скриншотах нет. Все оценки — 5 звёзд. Новые сверху.
+  var REVIEWS = [
+    { d: '2026-11-17', l: 'kk', t: 'Менің қызым Айша продленкага Дилара апайға барады. Қызым баргалы ашылды. Сабақты да жақсы меңгере бастады. Минутқа да оқи бастады. Нәтиже уже 1ші айдан. Іші таза, әдемі, кең. Өзімізге қатты ұнады.' },
+    { d: '2026-11-17', l: 'kk', t: 'EduPoint-ка менин 5жасар балам мектеп алды дайындык сабагына катысады. 2 айдын ишинде Айгуль Нуриддинкызы апайдын сабагына катысып жазудыда окыдыда есептиде уйрене бастаты. Результаты тамаша. Жазуыда керемет. Озим EduPoint билим алу орталыгына ризамын.' },
+    { d: '2026-11-16', l: 'kk', t: 'Саламатсыздарма аналар балаларыңызды қосымшаға жақсы білім беретін жерге бергілеріңіз келсе осы жерді ұсынамын өзім екі балам барады продленка мен ағылшын тілі сабақтарына. Ссабақты қызықты өткізеді поинт жинап сыйлықтар ұтып жатыр наушник поуэрбанк неше түрлі сыйлықтары бар сабақты жақсы оқуға қызығушылығы артады балаларым бір күн қалмай барады бізге қатты ұнады бағасы да қолжетімді 👍🏼👍🏼 Кундызай апай Лаззат апайларымызға алғысым шексіз 🥰🌸' },
+    { d: '2026-10-27', l: 'kk', t: 'EDU POINT орталығына алғысымыз шексіз! Қызым МАД тобына барып жүргеніне 2 ай болды. Осы уақыт ішінде орталықтың жұмысы,білім беру методикасы бізге ұнады. Қызымның апайы Адлия Ержанқызына ерекше алғысымызды білдіреміз! 🥰 Балалармен тіл табыса білуі, әр балаға деген ықыласы мен білім беруі бізді қуантады.\nОрталықтың тазалығы, кабинеттерінің жинақылығы, жарық әрі жайлы ортасы да көңіл қуантады.' },
+    { d: '2026-08-12', l: 'kk', t: 'Кайырлы кун!\nEdu point оқу орталығын ашқан Эльмира апайға алғыс!\nҚызым би үйірмесіне 3-ші ай қатысып жатыр, шынымды айтсам, апайларын көру үшін асығып барамыз) Хореограф- Ботакөз Ерлановна апайға Рахмет!\nӨсе беріңіздер, алғысы көп оқушыларыңыз көбейе берсін🌷❤️' },
+    { d: '2026-07-23', l: 'ru', t: 'Очень довольны этим образовательным центром! Здесь большой выбор кружков и развивающих занятий для детей. Дочка с удовольствием ходит на танцы к Ботакоз Ерлановне — замечательный педагог, который умеет найти подход к детям и прививает любовь к занятиям. Спасибо всему коллективу за теплую атмосферу и профессионализм!' }
+  ];
+  var MONTHS = {
+    kk: ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'],
+    ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
   };
   var EXTRA = [
     { id: 'speed', ic: 'speed', kk: 'Жылдам оқу', ru: 'Скорочтение' },
@@ -592,7 +643,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
       showAll: 'Барлығы ✕', forStage: function (s) { return s + ' үшін:'; },
       extraH: 'Тағы бағыттар', ask: 'Бағасын сұраңыз',
       perMonth: '₸ / ай', pick: 'Жазылу',
-      whyH: 'Неге <em>EduPoint</em>?', winsH: '<em>Жетістіктеріміз</em>', v1: 'Қауіпсіз және жайлы орта', v2: 'Әр балаға жеке көңіл бөлу', v3: 'Тәжірибелі ұстаздар', v4: 'Ата-анамен тұрақты байланыс',
+      whyH: 'Неге <em>EduPoint</em>?', lifeH: 'Орталық <em>өмірі</em>', rvH: 'Ата-аналар <em>пікірі</em>', rvChip: '★ Ата-аналар пікірі', rv2gis: '2ГИС', rvSrc: 'Пікірлер 2ГИС-тен', rvAll: 'Барлық пікірлер →', rvMore: 'Толығырақ', rvLess: 'Жасыру', rvWho: 'Ата-ана', winsH: '<em>Жетістіктеріміз</em>', v1: 'Қауіпсіз және жайлы орта', v2: 'Әр балаға жеке көңіл бөлу', v3: 'Тәжірибелі ұстаздар', v4: 'Ата-анамен тұрақты байланыс',
       w1: '«Бала шабыты» халықаралық байқауы — II орын', w1s: 'Би-гимнастика', w2: '«Балапан» олимпиадасы — II орын', w2s: 'Біздің оқушымыз', w3: '«Самұрық» олимпиадасы — III орын', w3s: 'Біздің оқушымыз',
       termsH: '<em>Шарттар</em>', t1: 'Барлық курста алғашқы сабақ — тегін', t2: '3 курс алған жағдайда ең қымбат курсқа 10% жеңілдік жасалады', t3: 'Төлем: Kaspi, қолма-қол, аударым, қашықтан төлеу', t4: 'Қосымша: кітаптар бөлек төленеді', t5: 'Баланың денсаулығына байланысты немесе орталықтың тарапынан болған себептермен өтілмеген сабақ құны төлемнен шегеріледі',
       cpWord: 'купон',
@@ -655,7 +706,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
       showAll: 'Все ✕', forStage: function (s) { return 'Для ' + s + ':'; },
       extraH: 'Ещё направления', ask: 'Цену уточните',
       perMonth: '₸ / мес', pick: 'Записаться',
-      whyH: 'Почему <em>EduPoint</em>?', winsH: 'Наши <em>достижения</em>', v1: 'Безопасная и уютная среда', v2: 'Внимание каждому ребёнку', v3: 'Опытные педагоги', v4: 'Постоянная связь с родителями',
+      whyH: 'Почему <em>EduPoint</em>?', lifeH: 'Жизнь <em>центра</em>', rvH: 'Отзывы <em>родителей</em>', rvChip: '★ Отзывы родителей', rv2gis: '2ГИС', rvSrc: 'Отзывы из 2ГИС', rvAll: 'Все отзывы →', rvMore: 'Подробнее', rvLess: 'Свернуть', rvWho: 'Родитель', winsH: 'Наши <em>достижения</em>', v1: 'Безопасная и уютная среда', v2: 'Внимание каждому ребёнку', v3: 'Опытные педагоги', v4: 'Постоянная связь с родителями',
       w1: 'Международный конкурс «Бала шабыты» — II место', w1s: 'Танцы-гимнастика', w2: 'Олимпиада «Балапан» — II место', w2s: 'Наша ученица', w3: 'Олимпиада «Самұрық» — III место', w3s: 'Наша ученица',
       termsH: '<em>Условия</em>', t1: 'Первое занятие бесплатно на всех курсах', t2: 'При записи на 3 курса — скидка 10% на самый дорогой курс', t3: 'Оплата: Kaspi, наличные, перевод, удалённая оплата', t4: 'Дополнительно: книги оплачиваются отдельно', t5: 'Стоимость занятий, пропущенных по болезни ребёнка или по причинам со стороны центра, вычитается из оплаты',
       cpWord: 'купон',
@@ -764,7 +815,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
     });
     document.querySelectorAll('[data-alt]').forEach(function (el) { el.alt = T[lang][el.getAttribute('data-alt')] || ''; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
-    renderPath(); renderCircles(); renderProgs(); renderSelects(); renderQuizRes(); setWa();
+    renderPath(); renderCircles(); renderProgs(); document.getElementById('lifePh').innerHTML = strip('life', 5); renderReviews(); renderSelects(); renderQuizRes(); setWa();
   }
 
   // ---------- возраст и программы ----------
@@ -814,9 +865,11 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
       '<div class="row"><div class="price">' + fmt(p.price) + ' <small>' + t('perMonth') + '</small></div>' +
       '<button type="button" class="btn small g" data-pick="' + p.id + '">' + t('pick') + '</button></div></article>';
   }
-  function photos(p) {
-    if (!p.ph) { return ''; }
-    var k = p.ph[0], n = p.ph[1], first = p.ph[2] || 1, alt = PH_ALT[k][lang], sl = '', dots = '';
+  function photos(p) { return p.ph ? strip(p.ph[0], p.ph[1], p.ph[2]) : ''; }
+  // Полоса фото img/<k>-1…n.webp (листается пальцем, точки) — карточки программ и «Орталық өмірі»
+  function strip(k, n, first) {
+    first = first || 1;
+    var alt = PH_ALT[k][lang], sl = '', dots = '';
     // ph[2] — с какого фото начать полосу (ЕЖД 4–5 начинается не так, как ЕЖД 3–4; набор тот же)
     for (var i = 1; i <= n; i++) {
       var src = 'img/' + k + '-' + ((first - 1 + i - 1) % n + 1) + '.webp';
@@ -827,6 +880,26 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
     return '<div class="ph"><div class="ph-s" tabindex="0" role="group" aria-label="' + esc(alt) + '">' + sl + '</div>' +
       (n > 1 ? '<div class="ph-d">' + dots + '</div>' : '') + '</div>';
   }
+  // Отзывы: только просмотр. Длинные свёрнуты до 5 строк, кнопка появляется, только если текст не помещается.
+  function renderReviews() {
+    var box = document.getElementById('rvList');
+    box.innerHTML = REVIEWS.map(function (r, i) {
+      var p = r.d.split('-'), date = +p[2] + ' ' + MONTHS[lang][+p[1] - 1] + ' ' + p[0];
+      return '<figure class="rv cut"><div class="rv-hd"><span class="st" role="img" aria-label="5/5">★★★★★</span><time datetime="' + r.d + '">' + date + '</time></div>' +
+        '<blockquote id="rv' + i + '" lang="' + r.l + '">' + esc(r.t) + '</blockquote>' +
+        '<button type="button" class="rv-more" aria-controls="rv' + i + '" aria-expanded="false" hidden>' + t('rvMore') + '</button>' +
+        '<figcaption>— ' + t('rvWho') + '</figcaption></figure>';
+    }).join('');
+    box.querySelectorAll('.rv').forEach(function (f) {
+      var q = f.querySelector('blockquote');
+      if (q.scrollHeight > q.clientHeight + 2) { f.querySelector('.rv-more').hidden = false; } else { f.classList.remove('cut'); }
+    });
+  }
+  document.getElementById('rvList').addEventListener('click', function (e) {
+    var b = e.target.closest('.rv-more'); if (!b) { return; }
+    var f = b.closest('.rv'), open = f.classList.toggle('cut') === false;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = t(open ? 'rvLess' : 'rvMore');
+  });
   // Иконка набора (img/ic/<id>.webp): декоративная, размер задан — страница не прыгает. lazy=false — для первого экрана.
   function icon(id, size, eager, cls) {
     return '<img class="ici' + (cls ? ' ' + cls : '') + '" src="img/ic/' + id + '.webp" width="' + size + '" height="' + size + '" alt="" aria-hidden="true"' + (eager ? '' : ' loading="lazy"') + ' decoding="async">';
@@ -852,13 +925,13 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
     if (state.stage) { document.getElementById('programs').scrollIntoView({ block: 'start' }); }
   });
   document.getElementById('filterReset').addEventListener('click', function () { setStage(''); });
-  document.getElementById('progs').addEventListener('scroll', function (e) {
+  document.addEventListener('scroll', function (e) {
     var s = e.target; if (!s.classList || !s.classList.contains('ph-s')) { return; }
     var i = Math.round(s.scrollLeft / s.clientWidth);
     s.parentNode.querySelectorAll('[data-ph]').forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
   }, true);
-  document.getElementById('progs').addEventListener('click', function (e) {
-    var d = e.target.closest('[data-ph]'); if (!d) { return; }
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest && e.target.closest('[data-ph]'); if (!d) { return; }
     var s = d.closest('.ph').querySelector('.ph-s');
     s.scrollTo({ left: s.clientWidth * +d.getAttribute('data-ph'), behavior: 'smooth' });
   });
