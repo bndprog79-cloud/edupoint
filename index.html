@@ -215,7 +215,7 @@ h1 em,h2 em{color:#EC6A20} /* оранжевый логотипа чуть те�
 /* круги-направления, как «Актуальное» */
 .circles{display:flex;gap:14px;overflow-x:auto;padding:22px 2px 6px;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-snap-type:x mandatory;text-align:center}
 .circles::-webkit-scrollbar{height:0}
-.circle{flex:0 0 auto;width:74px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
+.circle{flex:0 0 auto;align-self:flex-start;width:74px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
 .circle .ici{width:56px;height:56px;margin:5px auto 8px;transition:transform .1s}
 .circle span{display:block;font-size:11.5px;font-weight:700;line-height:1.2}
 .circle:active .ici{transform:scale(.94);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--o)}
@@ -253,7 +253,11 @@ h1 em,h2 em{color:#EC6A20} /* оранжевый логотипа чуть те�
 .step[aria-pressed=true] b,.step[aria-pressed=true] small{color:#fff}
 h2{color:var(--ink)}
 .filter button{background:var(--ink)}
-.prog{box-shadow:none;border:1px solid var(--line);border-top:1px solid var(--line)}
+/* карточки программ (вариант А, выбор Нуржана 03.12.2026): рамка в цвете карточки, фото внутри рамки, промежуток 26 px, цена отделена линией — чтобы цена и кнопка не путались со следующей карточкой */
+.progs{gap:26px}
+.prog{box-shadow:none;border:2px solid var(--c,var(--line));padding:12px 14px 14px}
+.prog .ph{margin:0 0 4px;border-radius:12px}
+.prog .row{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 .prog.flash{border-color:var(--o);box-shadow:0 0 0 3px #FFE3C4}
 /* блок «Пойнтс»: зелёная плашка, 2 фото рядом */
 .pts{background:#08453E;color:#fff;border-radius:24px;border-top:5px solid #F17228;padding:20px 18px 18px;display:grid;gap:16px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(8,69,62,.18)}
@@ -543,17 +547,14 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
   // Прайс центра (11.11.2026, подтверждён 12.11) + состав программ из их Instagram. Расписания пока нет.
   // Первое занятие бесплатно на всех курсах (центр 12.11) — строка в каждой карточке (freeCard).
   var PROGS = [
-    { id: 'ezd34', ph: ['ezd', 4], ic: 'ezd', c: '#08453E', price: 35000, stages: ['s34'], goals: ['dev'],
-      kk: ['Ерте жастан дамыту (ЕЖД)', '3–4 жас'], ru: ['Раннее развитие (ЕЖД)', '3–4 года'],
-      b: { kk: ['Сауат ашу', 'Математика', 'Ойлау мен есте сақтау', 'Шығармашылық'], ru: ['Грамота', 'Математика', 'Мышление и память', 'Творчество'] } },
-    { id: 'ezd45', ph: ['ezd', 4, 2], ic: 'ezd', c: '#08453E', price: 35000, stages: ['s45'], goals: ['dev'],
+    { id: 'ezd45', ph: ['ezd', 4], ic: 'ezd', c: '#08453E', price: 35000, stages: ['s45'], goals: ['dev'],
       kk: ['Ерте жастан дамыту (ЕЖД)', '4–5 жас'], ru: ['Раннее развитие (ЕЖД)', '4–5 лет'],
       b: { kk: ['Сауат ашу', 'Математика', 'Ойлау мен есте сақтау', 'Қоршаған орта'], ru: ['Грамота', 'Математика', 'Мышление и память', 'Окружающий мир'] } },
     { id: 'mad', ph: ['mad', 6], ic: 'mad', c: '#F17228', price: 45000, stages: ['s56'], goals: ['school', 'dev'],
       kk: ['Мектепалды даярлық', '5–6 жас · 9 айлық курс'], ru: ['Подготовка к школе', '5–6 лет · курс 9 месяцев'],
       b: { kk: ['Әліппе', 'Математика', 'Тіл дамыту', 'Логика', 'Қоршаған орта'], ru: ['Букварь', 'Математика', 'Развитие речи', 'Логика', 'Окружающий мир'] } },
-    { id: 'prod', ph: ['prod', 6], ic: 'prod', c: '#08453E', price: 40000, stages: ['g14'], goals: ['care', 'grades'],
-      kk: ['Ұзартылған күн тобы', '1–4 сынып'], ru: ['Группа продлённого дня', '1–4 класс'],
+    { id: 'prod', ph: ['prod', 7], ic: 'prod', c: '#08453E', price: 40000, stages: ['g14'], goals: ['care', 'grades'],
+      kk: ['ҰКТ (продленка)', 'Ұзартылған күн тобы · 1–4 сынып'], ru: ['ҰКТ (продлёнка)', 'Группа продлённого дня · 1–4 класс'],
       b: { kk: ['Үй тапсырмасына көмек', 'Танымдық даму', 'Қауіпсіз орта'], ru: ['Помощь с домашним заданием', 'Развитие', 'Безопасная среда'] },
       n: { kk: 'Орындар саны шектеулі', ru: 'Количество мест ограничено' } },
     { id: 'eng', ph: ['eng', 9], ic: 'eng', c: '#F17228', price: 25000, stages: ['s56', 'g14', 'g510', 'g11'], goals: ['eng'],
@@ -635,7 +636,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
       demoB2: '⚠️ ДЕМО-нұсқа: нақты нөмір жазбаңыз, тек ойдан шығарылған',
       place: 'Алматы, Наурызбай ауданы',
       h1: 'Балаңызға дұрыс орта және <em>нәтижелі</em> білім',
-      leadin: 'Ерте жастан дамыту, мектепке дайындық, продленка, ағылшын, математика және би-гимнастика — 3 жастан 18 жасқа дейін.',
+      leadin: 'Ерте жастан дамыту, мектепке дайындық, ҰКТ (продленка), ағылшын, математика және би-гимнастика — 3 жастан 18 жасқа дейін.',
       free: 'Барлық курста алғашқы сабақ — тегін', freeCard: 'Алғашқы сабақ — тегін',
       ctaQuiz: 'Мектепке дайындықты тексеру', ctaFree: 'Тегін сабаққа жазылу',
       askAge: 'Балаңыз қай жаста немесе қай сыныпта?',
@@ -698,7 +699,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
       demoB2: '⚠️ ДЕМО: не вводите настоящий номер, только выдуманный',
       place: 'Алматы, Наурызбайский район',
       h1: 'Правильная среда и <em>результативное</em> обучение для вашего ребёнка',
-      leadin: 'Раннее развитие, подготовка к школе, продлёнка, английский, математика и танцы-гимнастика — от 3 до 18 лет.',
+      leadin: 'Раннее развитие, подготовка к школе, ҰКТ (продлёнка), английский, математика и танцы-гимнастика — от 3 до 18 лет.',
       free: 'Первое занятие бесплатно на всех курсах', freeCard: 'Первое занятие — бесплатно',
       ctaQuiz: 'Проверить готовность к школе', ctaFree: 'Записаться бесплатно',
       askAge: 'Сколько лет ребёнку или в каком он классе?',
@@ -802,7 +803,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
   function stageName(id) { var s = stage(id); return s ? s[lang].join(' ') : ''; }
   function prog(id) { for (var i = 0; i < PROGS.length; i++) { if (PROGS[i].id === id) { return PROGS[i]; } } return null; }
   function extra(id) { for (var i = 0; i < EXTRA.length; i++) { if (EXTRA[i].id === id) { return EXTRA[i]; } } return null; }
-  function progLabel(id, l) { var p = prog(id); if (p) { return p[l][0] + ' (' + p[l][1] + ')'; } var x = extra(id); return x ? x[l] : ''; }
+  function progLabel(id, l) { var p = prog(id); if (p) { return p[l][0] + (/\)$/.test(p[l][0]) ? ' · ' + p[l][1] : ' (' + p[l][1] + ')'); } var x = extra(id); return x ? x[l] : ''; }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -815,7 +816,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
     });
     document.querySelectorAll('[data-alt]').forEach(function (el) { el.alt = T[lang][el.getAttribute('data-alt')] || ''; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
-    renderPath(); renderCircles(); renderProgs(); document.getElementById('lifePh').innerHTML = strip('life', 5); renderReviews(); renderSelects(); renderQuizRes(); setWa();
+    renderPath(); renderCircles(); renderProgs(); document.getElementById('lifePh').innerHTML = strip('life', 4); renderReviews(); renderSelects(); renderQuizRes(); setWa();
   }
 
   // ---------- возраст и программы ----------
@@ -834,9 +835,9 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
     }).join('');
   }
   var CIRCLES = [
-    { go: 'ezd34', ic: 'ezd', kk: 'ЕЖД', ru: 'ЕЖД' },
+    { go: 'ezd45', ic: 'ezd', kk: 'ЕЖД', ru: 'ЕЖД' },
     { go: 'mad', ic: 'mad', kk: 'МАД', ru: 'Подготовка' },
-    { go: 'prod', ic: 'prod', kk: 'Продленка', ru: 'Продлёнка' },
+    { go: 'prod', ic: 'prod', kk: 'ҰКТ (продленка)', ru: 'ҰКТ (продлёнка)' },
     { go: 'eng', ic: 'eng', kk: 'Ағылшын', ru: 'Английский' },
     { go: 'math', ic: 'math', kk: 'Математика', ru: 'Математика' },
     { go: 'dance', ic: 'dance', kk: 'Би', ru: 'Танцы' },
@@ -870,7 +871,7 @@ form input:focus,form select:focus{outline:3px solid #FFD3A1;border-color:var(--
   function strip(k, n, first) {
     first = first || 1;
     var alt = PH_ALT[k][lang], sl = '', dots = '';
-    // ph[2] — с какого фото начать полосу (ЕЖД 4–5 начинается не так, как ЕЖД 3–4; набор тот же)
+    // ph[2] — с какого фото начать полосу (необязательно; по умолчанию — с первого)
     for (var i = 1; i <= n; i++) {
       var src = 'img/' + k + '-' + ((first - 1 + i - 1) % n + 1) + '.webp';
       sl += '<figure class="ph-i"><img class="ph-bg" src="' + src + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
